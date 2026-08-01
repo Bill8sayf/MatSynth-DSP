@@ -1,0 +1,16 @@
+# MATLAB temporary files
+*.asv
+*.mex*
+*.log
+*.tmp
+
+# Data files
+*.mat
+*.wav
+
+# Simulink
+slprj/
+
+# OS
+.DS_Store
+Thumbs.db
