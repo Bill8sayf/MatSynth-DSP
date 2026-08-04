@@ -1,17 +1,8 @@
-function [wave] = noise_generator(A, duration, Fs)
+function [wave] = noise_generator(A, ctx)
 % Генерирует шум по входным параметрам A - амплитуда,
 % duration - продолжительность в с, Fs - частота сэмплировния.
 
-if duration <= 0
-    error("duration =< 0 не подходит для noise_generator");
-end
-if Fs <= 0
-    error("Fs =< 0 не подходит для noise_generator");
-end
+wave = A * (2 * rand(ctx.N, 1) - 1);
 
-Nsamps = round(duration * Fs); % количество отсчётов
-
-wave = A * (2 * rand(Nsamps, 1) - 1);
-
-fprintf('истинная длительность сгененерированная noise_generator = %g \n', length(wave) / Fs);
+% fprintf('истинная длительность сгененерированная noise_generator = %g \n', length(wave) / Fs);
 end % конец основной функции
