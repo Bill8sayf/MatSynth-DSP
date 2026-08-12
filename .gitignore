@@ -5,6 +5,7 @@
 *.tmp
 
 # Data files
+saves/
 *.mat
 *.wav
 
