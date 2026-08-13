@@ -36,11 +36,10 @@ utils.wave_visual(wave_sine, ctx.Fs);
 utils.wave_visual(Track, ctx.Fs);
 
 utils.wave_save(Track, ctx.Fs, "first_track.wav");
-sound(Track, ctx.Fs);                 % сразу прослушать
+% sound(Track, ctx.Fs);                 % сразу прослушать
 
 %% 4. то же самое, но с фильтром
-imp = filters.low_pass(ctx.Fs/4 , ctx, length(Track));
-Track_filtred = conv(imp, Track);
+Track_filtred = filters.low_pass(ctx.Fs/10, ctx, Track);
 
 utils.wave_visual(Track_filtred, ctx.Fs);
 utils.wave_save(Track_filtred, ctx.Fs, "filtred_track.wav");

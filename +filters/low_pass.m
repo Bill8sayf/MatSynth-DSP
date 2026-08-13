@@ -1,22 +1,19 @@
-function imp = low_pass(fc, ctx, Nsamps)
+function filtred = low_pass(fc, ctx, track)
+% производит фильтрацию входящей последовательности по требуемому
+% fc - частоте среза
 
-    if nargin < 3
-        Nsamps = ctx.N;
-    end
+if fc <= 0 || fc == ctx.Fs/2
+    error("fc должена быть в диапазоне: (0 ; Fs/2)");
+end
 
-    K = tan(pi * fc / ctx.Fs);
-    norm = 1 / (1 + K);
+K = tan(pi * fc / ctx.Fs);
+norm = 1 / (1 + K);
 
-    % прямая связь
-    B = [K * norm, K * norm]; 
-    
-    % обратная связь
-    A = [1, (K - 1) * norm]; 
+% прямая связь
+B = [K * norm, K * norm];
 
-    % Входной сигнал
-    input = zeros(Nsamps, 1); 
-    input(1) = 1;
+% обратная связь
+A = [1, (K - 1) * norm];
 
-    % Встроенная функция фильтрации
-    imp = filter(B, A, input);
+filtred = filter(B, A, track);
 end
