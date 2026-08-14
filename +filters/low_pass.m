@@ -6,7 +6,7 @@ if nargin < 3
     fc = 1000;
 end
 
-if fc <= 0 || fc == ctx.Fs/2
+if (fc <= 0) || (fc == ctx.Fs/2)
     error("fc должена быть в диапазоне: (0 ; Fs/2)");
 end
 
