@@ -1,4 +1,4 @@
-function filtred = low_pass_2nd(ctx, track, fc, Q)
+function filtred = biquad_lpf(track, ctx, fc, Q)
 % Q - добротность
 
 if nargin < 4
