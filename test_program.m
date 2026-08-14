@@ -39,7 +39,7 @@ utils.wave_save(Track, ctx.Fs, "first_track.wav");
 % sound(Track, ctx.Fs);                 % сразу прослушать
 
 %% 4. то же самое, но с фильтром
-Track_filtred = filters.low_pass(ctx.Fs/10, ctx, Track);
+Track_filtred = filters.low_pass_mzt(1000, ctx, Track);
 
 utils.wave_visual(Track_filtred, ctx.Fs);
 utils.wave_save(Track_filtred, ctx.Fs, "filtred_track.wav");
