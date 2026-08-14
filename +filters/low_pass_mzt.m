@@ -1,4 +1,4 @@
-function filtred = low_pass_mzt(fc, ctx, Track)
+function filtred = low_pass_mzt(Track, ctx, fc)
 
 wc = 2*pi * fc;
 Ts = 1 / ctx.Fs;
